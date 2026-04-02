@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-primary font-sans antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-medium tracking-tight;
+  }
+}
+
+:root {
+  --accent: #B4FF4E;
+  --soft-pink: #FFD1DC;
+  --soft-purple: #E0BBE4;
+}
+
+.text-highlight-accent {
+  @apply relative inline-block px-1;
+}
+
+.text-highlight-accent::before {
+  content: '';
+  @apply absolute bottom-1 left-0 right-0 h-3 bg-[#B4FF4E] -z-10 rounded-sm;
+}
+
+.text-highlight-pink {
+  @apply relative inline-block px-4 py-1;
+}
+
+.text-highlight-pink::before {
+  content: '';
+  @apply absolute inset-0 bg-[var(--soft-pink)] -z-10 rounded-[40%_60%_70%_30%_/_40%_50%_60%_50%];
+  transform: rotate(-2deg);
+}
+
+.text-highlight-purple {
+  @apply relative inline-block px-4 py-1;
+}
+
+.text-highlight-purple::before {
+  content: '';
+  @apply absolute inset-0 bg-[var(--soft-purple)] -z-10 rounded-[60%_40%_30%_70%_/_50%_60%_40%_50%];
+  transform: rotate(3deg);
+}
+
+.text-highlight-green {
+  @apply relative inline-block px-4 py-1;
+}
+
+.text-highlight-green::before {
+  content: '';
+  @apply absolute inset-0 bg-[var(--accent)] -z-10 rounded-[50%_50%_50%_50%_/_40%_40%_60%_60%];
+  transform: rotate(1deg);
+}
